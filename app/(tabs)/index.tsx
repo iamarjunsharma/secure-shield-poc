@@ -1,14 +1,30 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Alert, Pressable } from "react-native";
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import { Text, View } from "@/components/Themed";
+import { triggerSOS } from "@/services/sosService";
 
-export default function TabOneScreen() {
+export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <Text style={{ fontSize: 24, marginBottom: 16 }}>Secure Shield</Text>
+      <Pressable
+        style={({ pressed }) => [
+          styles.sosButton,
+          pressed && { opacity: 0.8, transform: [{ scale: 0.96 }] },
+        ]}
+        onPress={triggerSOS}
+      >
+        <Text style={styles.sosText}>SOS</Text>
+      </Pressable>
+
+      <View style={{ marginVertical: 16 }} />
+
+      <Pressable
+        style={styles.button}
+        onPress={() => Alert.alert("AI Trigger")}
+      >
+        <Text style={styles.buttonText}>Simulate AI Trigger</Text>
+      </Pressable>
     </View>
   );
 }
@@ -16,16 +32,39 @@ export default function TabOneScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   title: {
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  button: {
+    backgroundColor: "#007bff",
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+  },
+  sosButton: {
+    backgroundColor: "#d9534f",
+    borderRadius: 100,
+    width: 200,
+    height: 200,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 8,
+    shadowColor: "#000",
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+  },
+  sosText: {
+    color: "#fff",
+    fontSize: 48,
+    fontWeight: "bold",
   },
 });
