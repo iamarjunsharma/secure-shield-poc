@@ -25,7 +25,7 @@ This POC simulates a citizen distress signal system with **offline-first archite
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/secure-shield-poc.git
+git clone git@github.com:iamarjunsharma/secure-shield-poc.git
 cd secure-shield-poc
 
 # Install dependencies
@@ -56,5 +56,11 @@ npx expo start
 ## Folder Structure
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for detailed breakdown.
+
+---
+
+## Implementation Decisions
+
+See [IMPLEMENTATION_DECISIONS.md](IMPLEMENTATION_DECISIONS.md) for detailed breakdown.
 
 ---
